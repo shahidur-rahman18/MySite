@@ -1,8 +1,7 @@
-"use client";
-
 import { Cog, Cpu, MapPin, ShoppingCart, Box } from "lucide-react";
-import { USE_CASES } from "@/lib/site";
-import { Badge, FadeUp, RevealText } from "../Reveal";
+import { SECTION, USE_CASES } from "@/lib/site";
+import { FadeUp } from "@/components/ui/Reveal";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /* প্রতিটা কার্ডের উপরের ছোট অ্যানিমেটেড ছবি */
 function Art({ kind }: { kind: string }) {
@@ -10,9 +9,9 @@ function Art({ kind }: { kind: string }) {
     case "it":
       return (
         <div className="relative h-full w-full">
-          <Cog className="spin-slow absolute left-[30%] top-[25%] h-10 w-10 text-ink/25" />
-          <Cog className="spin-slow absolute left-[48%] top-[45%] h-7 w-7 text-brand [animation-direction:reverse]" />
-          <Cpu className="float-y absolute right-[25%] top-[20%] h-6 w-6 text-ink/30" />
+          <Cog className="spin-slow absolute top-[25%] left-[30%] h-10 w-10 text-ink/25" />
+          <Cog className="spin-slow absolute top-[45%] left-[48%] h-7 w-7 text-brand [animation-direction:reverse]" />
+          <Cpu className="float-y absolute top-[20%] right-[25%] h-6 w-6 text-ink/30" />
         </div>
       );
     case "retail":
@@ -20,7 +19,9 @@ function Art({ kind }: { kind: string }) {
         <div className="grid h-full place-items-center">
           <div className="float-y relative grid h-16 w-16 place-items-center rounded-2xl border border-black/5 bg-white shadow-md">
             <ShoppingCart className="h-7 w-7 text-ink/70" />
-            <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white">3</span>
+            <span className="absolute -top-2 -right-2 grid h-5 w-5 place-items-center rounded-full bg-brand text-[10px] font-bold text-white">
+              3
+            </span>
           </div>
         </div>
       );
@@ -28,9 +29,17 @@ function Art({ kind }: { kind: string }) {
       return (
         <div className="relative h-full w-full">
           <svg viewBox="0 0 200 110" className="absolute inset-0 h-full w-full" fill="none">
-            <path d="M10 90 C60 70 70 30 120 40 S180 70 195 20" stroke="#e5e5e5" strokeWidth="3" strokeDasharray="6 6" />
+            <path
+              d="M10 90 C60 70 70 30 120 40 S180 70 195 20"
+              stroke="#e5e5e5"
+              strokeWidth="3"
+              strokeDasharray="6 6"
+            />
           </svg>
-          {[["30%", "45%", "0s"], ["62%", "28%", ".4s"]].map(([l, t, d], i) => (
+          {[
+            ["30%", "45%", "0s"],
+            ["62%", "28%", ".4s"],
+          ].map(([l, t, d], i) => (
             <MapPin
               key={i}
               className="absolute h-7 w-7 fill-brand text-brand"
@@ -83,19 +92,18 @@ function Key({ k, d }: { k: string; d: string }) {
 
 export default function UseCases() {
   return (
-    <section data-theme="light" className="relative z-10 bg-white px-6 pb-36 pt-8 text-ink">
+    <section id={SECTION.useCases} data-theme="light" className="relative z-10 bg-white px-6 pt-8 pb-36 text-ink">
       <div className="mx-auto max-w-6xl">
-        <div className="flex flex-col items-center text-center">
-          <Badge light>Model Serving, Your Way</Badge>
-          <h2 className="mt-5 text-4xl font-semibold tracking-tight md:text-5xl">
-            <RevealText text={"A flexible solution\nfor diverse use cases"} />
-          </h2>
-        </div>
+        <SectionHeading light badge="Model Serving, Your Way" title={"A flexible solution\nfor diverse use cases"} />
 
         <div className="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {USE_CASES.map((u, i) => (
-            <FadeUp key={u.title} delay={(i % 3) * 0.1}>
-              <div className="group h-36 overflow-hidden rounded-2xl bg-[#f6f6f6] transition group-hover:bg-[#f1f1f1]">
+            // "group" বাইরের র‍্যাপারে, যাতে কার্ডের যেকোনো জায়গায় hover করলে ছবির পেছনের রঙ বদলায়
+            <FadeUp key={u.title} delay={(i % 3) * 0.1} className="group">
+              <div
+                aria-hidden
+                className="h-36 overflow-hidden rounded-2xl bg-[#f6f6f6] transition-colors group-hover:bg-[#ececec]"
+              >
                 <Art kind={u.art} />
               </div>
               <h3 className="mt-5 text-base font-semibold">{u.title}</h3>

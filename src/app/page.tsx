@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import Faster from "@/components/sections/Faster";
 import Potential from "@/components/sections/Potential";
@@ -9,12 +9,12 @@ import Pricing from "@/components/sections/Pricing";
 import Faq from "@/components/sections/Faq";
 import Cta from "@/components/sections/Cta";
 import Products from "@/components/sections/Products";
-import Footer from "@/components/sections/Footer";
+import Footer from "@/components/layout/Footer";
 
 // ভিডিওতে যে ক্রমে সেকশনগুলো এসেছে, ঠিক সেই ক্রমে
 export default function Home() {
   return (
-    <main className="relative">
+    <main id="top" className="relative">
       <Navbar />
       <Hero />
       <Faster />

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { BRAND } from "@/lib/site";
-import { LogoMark } from "./Logo";
+import { LogoMark } from "@/components/ui/Logo";
 
 /*
   ভিডিওর শুরুর লোডার, ধাপে ধাপে:
@@ -16,21 +16,23 @@ export default function Loader({ onDone }: { onDone: () => void }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    document.documentElement.style.overflow = "hidden";
+    const html = document.documentElement;
+    // এই সেশনে আগে দেখা হলে CSS লোডারটা লুকিয়ে রাখে — তখন স্ক্রলও আটকাই না
+    if (!html.classList.contains("loader-seen")) html.style.overflow = "hidden";
     const t1 = setTimeout(() => setLeaving(true), 2500);
-    const t2 = setTimeout(() => {
-      document.documentElement.style.overflow = "";
-      onDone();
-    }, 3300);
+    const t2 = setTimeout(onDone, 3300);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
+      html.style.overflow = "";
     };
   }, [onDone]);
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#151517]"
+      data-loader
+      aria-hidden
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-card"
       initial={{ y: 0 }}
       animate={leaving ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}

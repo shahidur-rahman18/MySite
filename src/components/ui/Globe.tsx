@@ -8,9 +8,20 @@ import { useEffect, useRef } from "react";
   স্ক্রিনে না থাকলে ঘোরা বন্ধ রাখি, যাতে ফোন গরম না হয়।
 */
 const MARKERS: [number, number][] = [
-  [23.81, 90.41], [51.5, -0.12], [40.71, -74.0], [35.68, 139.69], [1.35, 103.82],
-  [52.52, 13.4], [-33.86, 151.2], [37.77, -122.42], [-23.55, -46.63], [25.2, 55.27],
-  [48.85, 2.35], [19.07, 72.87], [55.75, 37.62], [-26.2, 28.04],
+  [23.81, 90.41],
+  [51.5, -0.12],
+  [40.71, -74.0],
+  [35.68, 139.69],
+  [1.35, 103.82],
+  [52.52, 13.4],
+  [-33.86, 151.2],
+  [37.77, -122.42],
+  [-23.55, -46.63],
+  [25.2, 55.27],
+  [48.85, 2.35],
+  [19.07, 72.87],
+  [55.75, 37.62],
+  [-26.2, 28.04],
 ];
 
 export default function Globe({
@@ -77,9 +88,6 @@ export default function Globe({
   }, [theta, brightness, speed]);
 
   return (
-    <canvas
-      ref={ref}
-      className={`aspect-square w-full opacity-0 transition-opacity duration-1000 ${className}`}
-    />
+    <canvas ref={ref} className={`aspect-square w-full opacity-0 transition-opacity duration-1000 ${className}`} />
   );
 }

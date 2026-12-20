@@ -4,12 +4,19 @@ import { motion } from "framer-motion";
 import { ArrowUp, ImageIcon, MessageSquareText, Mic, UserRound, Zap } from "lucide-react";
 import { useState } from "react";
 import { BRAND, cap } from "@/lib/site";
-import { FadeUp, RevealText } from "../Reveal";
+import { FadeUp } from "@/components/ui/Reveal";
+import { SectionTitle } from "@/components/ui/SectionHeading";
 
 // মডেল-লোগোর জায়গায় রঙিন অক্ষর-চিপ (আসল কোম্পানির লোগো ব্যবহার করিনি)
 const MODELS = [
-  { t: "S", c: "#7c3aed" }, { t: "◐", c: "#ff5a1f" }, { t: "◎", c: "#a855f7" }, { t: "M", c: "#ea4335" },
-  { t: "▦", c: "#16a34a" }, { t: "▲", c: "#2563eb" }, { t: "◉", c: "#f97316" }, { t: "■", c: "#f59e0b" },
+  { t: "S", c: "#7c3aed" },
+  { t: "◐", c: "#ff5a1f" },
+  { t: "◎", c: "#a855f7" },
+  { t: "M", c: "#ea4335" },
+  { t: "▦", c: "#16a34a" },
+  { t: "▲", c: "#2563eb" },
+  { t: "◉", c: "#f97316" },
+  { t: "■", c: "#f59e0b" },
 ];
 
 const OPTIONS = [
@@ -37,9 +44,7 @@ export default function Experience() {
       <div className="relative mx-auto max-w-5xl">
         <div className="flex items-center justify-center gap-8 text-center">
           <Dots />
-          <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
-            <RevealText text="Experience it now" />
-          </h2>
+          <SectionTitle text="Experience it now" />
           <Dots flip />
         </div>
         <FadeUp delay={0.2}>
@@ -65,7 +70,10 @@ export default function Experience() {
         </div>
 
         {/* প্লেগ্রাউন্ড কার্ড */}
-        <FadeUp delay={0.15} className="mt-12 overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,.15)] md:p-12">
+        <FadeUp
+          delay={0.15}
+          className="mt-12 overflow-hidden rounded-[28px] border border-black/[0.06] bg-white p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,.15)] md:p-12"
+        >
           <div className="relative mx-auto flex h-52 w-full max-w-md items-end justify-center overflow-hidden">
             <motion.div
               initial={{ y: 80, opacity: 0 }}
@@ -86,31 +94,47 @@ export default function Experience() {
             {OPTIONS.map((o, i) => (
               <button
                 key={o.title}
+                type="button"
+                aria-pressed={active === i}
                 onClick={() => setActive(i)}
                 className={`flex items-start gap-3 rounded-2xl p-3 text-left transition ${active === i ? "bg-[#f6f5f3]" : "hover:bg-[#faf9f8]"}`}
               >
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg" style={{ background: o.c + "1f", color: o.c }}>
-                  <o.icon className="h-4 w-4" />
+                <span
+                  className="grid h-8 w-8 shrink-0 place-items-center rounded-lg"
+                  style={{ background: o.c + "1f", color: o.c }}
+                >
+                  <o.icon className="h-4 w-4" aria-hidden />
                 </span>
                 <span>
                   <span className="block text-sm font-semibold">{o.title}</span>
-                  <span className="mt-0.5 block text-xs text-ink/45">A white rabbit on a black Harley-Davidson riding down a desert road.</span>
+                  <span className="mt-0.5 block text-xs text-ink/45">
+                    A white rabbit on a black Harley-Davidson riding down a desert road.
+                  </span>
                 </span>
               </button>
             ))}
           </div>
 
-          <div className="mt-8 flex items-center gap-3 rounded-full border border-black/[0.08] bg-[#fafafa] py-2 pl-5 pr-2">
+          <div className="mt-8 flex items-center gap-3 rounded-full border border-black/[0.08] bg-[#fafafa] py-2 pr-2 pl-5">
+            <label htmlFor="playground-prompt" className="sr-only">
+              Prompt
+            </label>
             <input
+              id="playground-prompt"
               className="flex-1 bg-transparent text-sm outline-none placeholder:text-ink/40"
               placeholder="A white rabbit on a black Harley-Davidson riding down a desert road"
             />
-            <button className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition hover:bg-brand">
-              <ArrowUp className="h-4 w-4" />
+            <button
+              type="button"
+              aria-label="Send prompt"
+              className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition hover:bg-brand"
+            >
+              <ArrowUp className="h-4 w-4" aria-hidden />
             </button>
           </div>
           <p className="mt-4 text-center text-[11px] text-ink/40">
-            Free Beta | {cap(BRAND)} Inference — the playground uses a limited demo model and may produce inaccurate results.
+            Free Beta | {cap(BRAND)} Inference — the playground uses a limited demo model and may produce inaccurate
+            results.
           </p>
         </FadeUp>
       </div>

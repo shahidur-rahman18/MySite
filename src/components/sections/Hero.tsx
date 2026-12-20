@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion";
 import { Bot, Boxes, Cpu, Sparkles, Mic, ImageIcon } from "lucide-react";
-import { useReady } from "../Providers";
-import { RevealText } from "../Reveal";
+import { useReady } from "@/components/layout/Providers";
+import { RevealText } from "@/components/ui/Reveal";
+import { SECTION } from "@/lib/site";
 
 // চিপ থেকে বের হওয়া সার্কিট লাইনগুলো (SVG path)
 const LEFT_PATHS = [
@@ -20,15 +21,7 @@ const RIGHT_PATHS = [
 ];
 const DOWN_PATHS = ["M575 260 V360", "M600 260 V360", "M625 260 V360"];
 
-function FloatIcon({
-  children,
-  className,
-  delay,
-}: {
-  children: React.ReactNode;
-  className: string;
-  delay: number;
-}) {
+function FloatIcon({ children, className, delay }: { children: React.ReactNode; className: string; delay: number }) {
   const ready = useReady();
   return (
     <motion.div
@@ -37,7 +30,10 @@ function FloatIcon({
       animate={ready ? { opacity: 1, scale: 1 } : undefined}
       transition={{ delay, duration: 0.6, ease: "backOut" }}
     >
-      <div className="float-y grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-gradient-to-b from-[#26262a] to-[#161618] text-white/80 shadow-[0_10px_30px_rgba(0,0,0,.6)]" style={{ animationDelay: `${delay}s` }}>
+      <div
+        className="float-y grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-gradient-to-b from-[#26262a] to-surface-2 text-white/80 shadow-[0_10px_30px_rgba(0,0,0,.6)]"
+        style={{ animationDelay: `${delay}s` }}
+      >
         {children}
       </div>
     </motion.div>
@@ -54,9 +50,9 @@ export default function Hero() {
       <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
 
       {/* উপরের ডান কোণ থেকে আসা কমলা আলোর রশ্মি */}
-      <div className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px]">
-        <div className="beam absolute right-24 top-48 h-[90px] w-[700px] origin-right rounded-full bg-gradient-to-l from-brand via-brand/50 to-transparent blur-2xl" />
-        <div className="absolute right-40 top-40 h-60 w-60 rounded-full bg-brand/40 blur-[100px]" />
+      <div className="pointer-events-none absolute -top-40 -right-40 h-[620px] w-[620px]">
+        <div className="beam absolute top-48 right-24 h-[90px] w-[700px] origin-right rounded-full bg-gradient-to-l from-brand via-brand/50 to-transparent blur-2xl" />
+        <div className="absolute top-40 right-40 h-60 w-60 rounded-full bg-brand/40 blur-[100px]" />
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-center px-6 pt-44 text-center md:pt-52">
@@ -79,8 +75,8 @@ export default function Hero() {
           transition={{ delay: base + 0.65, duration: 0.8 }}
           className="mt-6 max-w-xl text-[15px] leading-relaxed text-white/55"
         >
-          Boost your AI application&apos;s speed and efficiency globally by bringing inference closer to your
-          users. Enjoy customization and cost-efficiency for a best-in-class inference experience.
+          Boost your AI application&apos;s speed and efficiency globally by bringing inference closer to your users.
+          Enjoy customization and cost-efficiency for a best-in-class inference experience.
         </motion.p>
 
         <motion.div
@@ -89,10 +85,16 @@ export default function Hero() {
           transition={{ delay: base + 0.85, duration: 0.7 }}
           className="mt-8 flex items-center gap-3"
         >
-          <a href="#" className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(255,90,31,.45)] transition hover:bg-brand-dark">
+          <a
+            href={`#${SECTION.pricing}`}
+            className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(255,90,31,.45)] transition hover:bg-brand-dark"
+          >
             Get started
           </a>
-          <a href="#" className="rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10">
+          <a
+            href={`#${SECTION.contact}`}
+            className="rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white/90 transition hover:bg-white/10"
+          >
             Book a demo
           </a>
         </motion.div>
@@ -138,28 +140,48 @@ export default function Hero() {
           initial={{ opacity: 0, y: 40, scale: 0.85 }}
           animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
           transition={{ delay: base + 0.9, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-1/2 top-[100px] -translate-x-1/2"
+          className="absolute top-[100px] left-1/2 -translate-x-1/2"
         >
-          <div className="relative grid h-[160px] w-[120px] place-items-center rounded-[22px] border border-white/10 bg-gradient-to-b from-[#2a2a2e] to-[#121214] shadow-[0_0_80px_rgba(255,90,31,.18)]">
+          <div className="relative grid h-[160px] w-[120px] place-items-center rounded-[22px] border border-white/10 bg-gradient-to-b from-[#2a2a2e] to-ink-2 shadow-[0_0_80px_rgba(255,90,31,.18)]">
             <div className="absolute inset-2 rounded-[16px] border border-white/5" />
             <span className="text-3xl font-semibold text-white/85">AI</span>
             {/* দুই পাশের পিন */}
             {[0, 1, 2, 3].map((p) => (
-              <span key={"l" + p} className="absolute -left-2 h-1 w-2 rounded-l bg-white/25" style={{ top: 40 + p * 25 }} />
+              <span
+                key={"l" + p}
+                className="absolute -left-2 h-1 w-2 rounded-l bg-white/25"
+                style={{ top: 40 + p * 25 }}
+              />
             ))}
             {[0, 1, 2, 3].map((p) => (
-              <span key={"r" + p} className="absolute -right-2 h-1 w-2 rounded-r bg-white/25" style={{ top: 40 + p * 25 }} />
+              <span
+                key={"r" + p}
+                className="absolute -right-2 h-1 w-2 rounded-r bg-white/25"
+                style={{ top: 40 + p * 25 }}
+              />
             ))}
           </div>
         </motion.div>
 
         {/* চারপাশে ভাসমান আইকন */}
-        <FloatIcon className="left-[3%] top-[70px] hidden md:block" delay={base + 1.4}><Bot className="h-6 w-6" /></FloatIcon>
-        <FloatIcon className="left-[9%] top-[220px] hidden md:block" delay={base + 1.6}><Boxes className="h-6 w-6" /></FloatIcon>
-        <FloatIcon className="left-[20%] top-[10px] hidden lg:block" delay={base + 1.8}><Mic className="h-6 w-6" /></FloatIcon>
-        <FloatIcon className="right-[3%] top-[70px] hidden md:block" delay={base + 1.5}><ImageIcon className="h-6 w-6" /></FloatIcon>
-        <FloatIcon className="right-[10%] top-[230px] hidden md:block" delay={base + 1.7}><Cpu className="h-6 w-6" /></FloatIcon>
-        <FloatIcon className="right-[21%] top-[10px] hidden lg:block" delay={base + 1.9}><Sparkles className="h-6 w-6" /></FloatIcon>
+        <FloatIcon className="top-[70px] left-[3%] hidden md:block" delay={base + 1.4}>
+          <Bot className="h-6 w-6" />
+        </FloatIcon>
+        <FloatIcon className="top-[220px] left-[9%] hidden md:block" delay={base + 1.6}>
+          <Boxes className="h-6 w-6" />
+        </FloatIcon>
+        <FloatIcon className="top-[10px] left-[20%] hidden lg:block" delay={base + 1.8}>
+          <Mic className="h-6 w-6" />
+        </FloatIcon>
+        <FloatIcon className="top-[70px] right-[3%] hidden md:block" delay={base + 1.5}>
+          <ImageIcon className="h-6 w-6" />
+        </FloatIcon>
+        <FloatIcon className="top-[230px] right-[10%] hidden md:block" delay={base + 1.7}>
+          <Cpu className="h-6 w-6" />
+        </FloatIcon>
+        <FloatIcon className="top-[10px] right-[21%] hidden lg:block" delay={base + 1.9}>
+          <Sparkles className="h-6 w-6" />
+        </FloatIcon>
       </div>
 
       {/* নিচে কালো ফেড */}

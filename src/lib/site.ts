@@ -1,17 +1,35 @@
 // সব ব্র্যান্ড-নাম আর লেখা এক জায়গায় — এখানে বদলালেই পুরো সাইটে বদলে যাবে
 export const BRAND = "NEXCORE";
 
-export const NAV = [
-  { label: "Products", dropdown: true },
-  { label: "Pricing", dropdown: false },
-  { label: "Resources", dropdown: true },
-  { label: "Partners", dropdown: true },
-  { label: `Why ${cap(BRAND)}`, dropdown: true },
-];
-
 export function cap(s: string) {
   return s.charAt(0) + s.slice(1).toLowerCase();
 }
+
+export const SITE = {
+  title: "Inference at the Edge",
+  description: "Boost your AI application's speed and efficiency globally by bringing inference closer to your users.",
+  // ডিপ্লয় করার পর .env ফাইলে NEXT_PUBLIC_SITE_URL দিয়ে আসল ডোমেইন বসাতে হবে
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  email: "info@example.com",
+};
+
+// পেজের সেকশনগুলোর id — নেভবার আর বাটনগুলো এগুলোতে লাফ দেয়
+export const SECTION = {
+  features: "features",
+  useCases: "use-cases",
+  pricing: "pricing",
+  faq: "faq",
+  contact: "contact",
+  products: "products",
+} as const;
+
+export const NAV = [
+  { label: "Products", href: `#${SECTION.products}`, dropdown: true },
+  { label: "Pricing", href: `#${SECTION.pricing}`, dropdown: false },
+  { label: "Resources", href: `#${SECTION.faq}`, dropdown: true },
+  { label: "Partners", href: `#${SECTION.useCases}`, dropdown: true },
+  { label: `Why ${cap(BRAND)}`, href: `#${SECTION.features}`, dropdown: true },
+];
 
 export const AI_TAGS_ROW1 = [
   "Text generation",
@@ -52,11 +70,7 @@ export const USE_CASES = [
   {
     title: "Automotive",
     art: "auto",
-    points: [
-      "Fast response for autonomous vehicles",
-      "Advanced driver assistance",
-      "Vehicle personalization",
-    ],
+    points: ["Fast response for autonomous vehicles", "Advanced driver assistance", "Vehicle personalization"],
   },
   {
     title: "Gaming",
@@ -79,11 +93,7 @@ export const USE_CASES = [
   {
     title: "Manufacturing",
     art: "manufacturing",
-    points: [
-      "Real-time defect detection in production pipelines",
-      "Rapid response feedback",
-      "VR/AR applications",
-    ],
+    points: ["Real-time defect detection in production pipelines", "Rapid response feedback", "VR/AR applications"],
   },
 ] as const;
 
@@ -135,18 +145,39 @@ export const FAQ = [
 ];
 
 export const PRODUCTS = [
-  { title: "AI GPU Infrastructure", text: "Virtual Machines and Bare Metal servers with A100 and H100 NVIDIA GPUs for AI/ML training and high-performance computing." },
-  { title: "AI IPU Infrastructure", text: "Virtual and dedicated instances powered by Graphcore AI processors designed for intensive ML workloads." },
-  { title: "Container as a Service", text: "Run containerized applications serverlessly and scale them automatically on demand." },
+  {
+    title: "AI GPU Infrastructure",
+    text: "Virtual Machines and Bare Metal servers with A100 and H100 NVIDIA GPUs for AI/ML training and high-performance computing.",
+  },
+  {
+    title: "AI IPU Infrastructure",
+    text: "Virtual and dedicated instances powered by Graphcore AI processors designed for intensive ML workloads.",
+  },
+  {
+    title: "Container as a Service",
+    text: "Run containerized applications serverlessly and scale them automatically on demand.",
+  },
   { title: "FastEdge", text: "Low-latency edge computing for deploying serverless applications." },
-  { title: "Managed Kubernetes", text: "Fully managed Kubernetes clusters with GPU worker node support for AI/ML workloads." },
+  {
+    title: "Managed Kubernetes",
+    text: "Fully managed Kubernetes clusters with GPU worker node support for AI/ML workloads.",
+  },
   { title: "Object Storage", text: "Scalable S3-compatible cloud storage for storing and retrieving data." },
 ];
 
 export const FOOTER_COLS = [
   {
     title: "Products",
-    links: ["CDN", "Hosting", "Streaming Platform", "Storage", "Cloud Services", "Software Development", "Cloud", "AI Infrastructure & Inference"],
+    links: [
+      "CDN",
+      "Hosting",
+      "Streaming Platform",
+      "Storage",
+      "Cloud Services",
+      "Software Development",
+      "Cloud",
+      "AI Infrastructure & Inference",
+    ],
   },
   {
     title: "Company",
@@ -154,6 +185,13 @@ export const FOOTER_COLS = [
   },
   {
     title: "Resources",
-    links: ["Technologies", "AI Infrastructure", "Internet Peering Points", "Product Documentation", "Looking Glass", "Developer Tools"],
+    links: [
+      "Technologies",
+      "AI Infrastructure",
+      "Internet Peering Points",
+      "Product Documentation",
+      "Looking Glass",
+      "Developer Tools",
+    ],
   },
 ];

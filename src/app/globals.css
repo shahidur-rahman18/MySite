@@ -7,8 +7,19 @@
   --color-ink: #0b0b0c;
   --color-ink-2: #121214;
   --color-card: #151517;
+  --color-surface: #1a1a1d;
+  --color-surface-2: #161618;
+  --color-surface-3: #202024;
   --color-line: #232326;
   --color-paper: #f7f6f4;
+  --color-brand-light: #ff7a3d;
+  --color-brand-deep: #c2410c;
+  --color-brand-shadow: #7c2d12;
+}
+
+/* এই সেশনে লোডার একবার দেখানো হয়ে গেলে আর দেখাই না (layout.tsx-এর ছোট স্ক্রিপ্ট ক্লাসটা বসায়) */
+html.loader-seen [data-loader] {
+  display: none;
 }
 
 html,

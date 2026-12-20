@@ -3,9 +3,9 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Globe2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { NAV } from "@/lib/site";
-import { Logo, LogoBadge } from "./Logo";
-import { useReady } from "./Providers";
+import { BRAND, NAV, SECTION } from "@/lib/site";
+import { Logo, LogoBadge } from "@/components/ui/Logo";
+import { useReady } from "@/components/layout/Providers";
 
 /*
   ভিডিওতে নেভবারের দুইটা রূপ:
@@ -19,20 +19,29 @@ export default function Navbar() {
   const [light, setLight] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    // সেকশনগুলো একবারই খুঁজে রাখি; স্ক্রলে প্রতি ফ্রেমে সর্বোচ্চ একবার হিসাব করি (requestAnimationFrame)
+    const secs = Array.from(document.querySelectorAll<HTMLElement>("[data-theme]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       setScrolled(window.scrollY > 80);
-      // নেভবারের ঠিক নিচে কোন সেকশন আছে দেখে রঙ ঠিক করি
-      const secs = document.querySelectorAll<HTMLElement>("[data-theme]");
+      // নেভবারের ঠিক নিচে (উপর থেকে 40px) কোন সেকশন আছে দেখে রঙ ঠিক করি
       let theme = "dark";
-      secs.forEach((s) => {
+      for (const s of secs) {
         const r = s.getBoundingClientRect();
         if (r.top <= 40 && r.bottom > 40) theme = s.dataset.theme || "dark";
-      });
+      }
       setLight(theme === "light");
     };
-    onScroll();
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   return (
@@ -45,7 +54,7 @@ export default function Navbar() {
           transition={{ duration: 0.6 }}
           className="flex items-center justify-between border-b border-white/5 px-6 py-2.5 text-xs text-white/70 md:px-10"
         >
-          <a href="#" className="flex items-center gap-2 hover:text-white">
+          <a href={`#${SECTION.pricing}`} className="flex items-center gap-2 hover:text-white">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
             GPU AI/ML Apps today! Nvidia A100s &amp; H100s for €1.3/h
             <span className="grid h-5 w-5 place-items-center rounded-full bg-white/10">
@@ -53,9 +62,16 @@ export default function Navbar() {
             </span>
           </a>
           <div className="hidden items-center gap-5 sm:flex">
-            <a href="#" className="hover:text-white">Contact us</a>
-            <a href="#" className="hover:text-white">Login</a>
-            <span className="flex items-center gap-1"><Globe2 className="h-3.5 w-3.5" /> EN</span>
+            <a href={`#${SECTION.contact}`} className="hover:text-white">
+              Contact us
+            </a>
+            {/* লগইন পেজ এখনো নেই — পেজ বানালে এখানে আসল লিংক বসবে */}
+            <a href="#" className="hover:text-white">
+              Login
+            </a>
+            <span className="flex items-center gap-1">
+              <Globe2 className="h-3.5 w-3.5" aria-hidden /> EN
+            </span>
           </div>
         </motion.div>
 
@@ -65,13 +81,15 @@ export default function Navbar() {
             animate={ready ? { opacity: 1, x: 0 } : undefined}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <Logo />
+            <a href="#top" aria-label={`${BRAND} home`}>
+              <Logo />
+            </a>
           </motion.div>
-          <nav className="hidden items-center gap-8 text-sm text-white/85 lg:flex">
+          <nav aria-label="Main" className="hidden items-center gap-8 text-sm text-white/85 lg:flex">
             {NAV.map((n, i) => (
               <motion.a
                 key={n.label}
-                href="#"
+                href={n.href}
                 className="flex items-center gap-1 hover:text-white"
                 initial={{ opacity: 0, y: -12 }}
                 animate={ready ? { opacity: 1, y: 0 } : undefined}
@@ -100,15 +118,17 @@ export default function Navbar() {
               className={`flex items-center gap-1 rounded-full p-1.5 pr-1.5 shadow-2xl backdrop-blur-xl transition-colors duration-500 ${
                 light
                   ? "border border-black/5 bg-white/85 text-ink shadow-black/10"
-                  : "border border-white/10 bg-[#1a1a1d]/85 text-white shadow-black/50"
+                  : "border border-white/10 bg-surface/85 text-white shadow-black/50"
               }`}
             >
-              <LogoBadge />
-              <nav className="hidden items-center md:flex">
+              <a href="#top" aria-label="Back to top">
+                <LogoBadge />
+              </a>
+              <nav aria-label="Main" className="hidden items-center md:flex">
                 {NAV.map((n) => (
                   <a
                     key={n.label}
-                    href="#"
+                    href={n.href}
                     className={`flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
                       light ? "hover:bg-black/5" : "hover:bg-white/10"
                     }`}
@@ -119,7 +139,7 @@ export default function Navbar() {
                 ))}
               </nav>
               <a
-                href="#"
+                href={`#${SECTION.pricing}`}
                 className={`ml-1 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors duration-500 ${
                   light ? "bg-ink text-white" : "bg-white text-ink"
                 }`}
